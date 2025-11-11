@@ -144,4 +144,27 @@ router.delete("/:movieId", checkAuth, checkAdmin, async (req, res) => {
   }
 });
 
+// Get trending movies
+router.get("/trending", async (req, res) => {
+  try {
+    const movies = await Movie.find()
+      .populate("genre", "name")
+      .sort({ views: -1, averageRating: -1 })
+      .limit(10);
+    res.status(200).json({ movies });
+  } catch (err) {
+    res.status(500).json({ err: `Something went wrong: ${err}` });
+  }
+});
+
+// Increment movie views
+router.post("/:movieId/view", async (req, res) => {
+  try {
+    await Movie.findByIdAndUpdate(req.params.movieId, { $inc: { views: 1 } });
+    res.status(200).json({ msg: "View counted" });
+  } catch (err) {
+    res.status(500).json({ err: `Something went wrong: ${err}` });
+  }
+});
+
 export default router;

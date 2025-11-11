@@ -12,6 +12,7 @@ import users from "./controller/user.js";
 import auth from "./controller/auth.js";
 import movie from "./controller/movie.js";
 import genre from "./controller/genre.js";
+import review from "./controller/review.js";
 
 //To prevent CORS errors
 app.use(cors());
@@ -28,6 +29,7 @@ app.use("/api/movies", movie);
 app.use("/api/genres", genre);
 app.use("/api/users", users);
 app.use("/api/auth", auth);
+app.use("/api/reviews", review);
 
 //Serve our static asset
 app.use(express.static("frontend/build"));

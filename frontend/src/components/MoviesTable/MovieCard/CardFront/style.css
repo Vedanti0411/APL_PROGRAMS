@@ -46,7 +46,8 @@
   background: #1e1b26;
 }
 
-.card-footer > .trailer-btn,
+/* COMMENTED OUT - Trailer button styles */
+/* .card-footer > .trailer-btn,
 i {
   color: rgb(240, 98, 73);
   border-color: rgb(240, 98, 73);
@@ -75,7 +76,7 @@ i {
   background: rgb(240, 98, 73);
   border-color: rgb(240, 98, 73);
   color: white;
-}
+} */
 
 .card-footer > h4 {
   margin: 2px 0;

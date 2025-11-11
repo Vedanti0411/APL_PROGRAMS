@@ -6,6 +6,7 @@ import { search, categorize, filterRating } from "../../utils";
 import { MoviesTable, Pagination } from "../../components";
 import { Input, Loading, ListGroup, Rating } from "../../components/common";
 
+
 import { getMovies } from "../../actions/moviesAction";
 import { getGenres } from "../../actions/genreAction";
 
@@ -19,7 +20,7 @@ const Movies = (props) => {
   useEffect(() => {
     props.getMovies();
     props.getGenres();
-  }, [props.loggedIn, props.getMovies, props.getGenres]);
+  }, []);
 
   const handleChange = (name, value) => {
     if (name === "currentGenre") {
@@ -46,6 +47,8 @@ const Movies = (props) => {
     result = filterRating(result, Number(rating));
     return result;
   }, [movies, searchFilter, currentGenre, rating]);
+
+  console.log('Movies component state:', { movies, genres, loading, filteredMovies });
 
   if (loading) {
     return (

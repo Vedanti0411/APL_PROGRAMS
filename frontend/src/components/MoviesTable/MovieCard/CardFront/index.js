@@ -1,4 +1,6 @@
 import React from "react";
+import { connect } from "react-redux";
+
 import "./style.css";
 
 const CardFront = ({
@@ -8,7 +10,12 @@ const CardFront = ({
   genre,
   trailerLink,
   movieLength,
+  user,
+  movie,
+
 }) => {
+
+
   return (
     <div className="front">
       <img src={coverImage} alt="coverImage" />
@@ -18,17 +25,30 @@ const CardFront = ({
           {movieLength} / {genre.map((g) => g.name).join(", ")}
         </p>
 
-        <a
-          href={trailerLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="trailer-btn"
-        >
-          watch trailer
-        </a>
+        {user && (
+          <div>
+            <a
+              href={trailerLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="trailer-btn"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Watch Trailer
+            </a>
+
+          </div>
+        )}
       </div>
       <span className="like"> {rate}</span>
     </div>
   );
 };
-export default CardFront;
+
+const mapStateToProps = (state) => ({
+  user: state.auth.user
+});
+
+const mapDispatchToProps = {};
+
+export default connect(mapStateToProps, mapDispatchToProps)(CardFront);

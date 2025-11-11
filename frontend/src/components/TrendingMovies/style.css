@@ -1,0 +1,47 @@
+.trending-movies {
+  margin: 2rem 0;
+  padding: 0 1rem;
+}
+
+.trending-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.like-dislike-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.like-btn, .dislike-btn {
+  background: none;
+  border: 1px solid #ddd;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.like-btn:hover {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.dislike-btn:hover {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}

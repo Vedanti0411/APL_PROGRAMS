@@ -10,7 +10,7 @@ const userSchema = mongoose.Schema(
       index: true,
     },
     password: { type: String, required: true, minLength: 6 },
-    favouriteMovies: [{ type: mongoose.Schema.Types.ObjectId, ref: "Movie" }],
+favouriteMovies: [{ type: mongoose.Schema.Types.ObjectId, ref: "Movie" }],
     watchlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Movie" }],
     role: {
       type: String,

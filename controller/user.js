@@ -53,7 +53,7 @@ router.delete("/:userId", async (req, res) => {
 router.get("/:userId", async (req, res) => {
   try {
     const user = await User.findById(req.params.userId)
-      .populate({
+.populate({
         path: "favouriteMovies",
         populate: { path: "genre", select: "name" }
       })
@@ -68,7 +68,7 @@ router.get("/:userId", async (req, res) => {
     }
     
     // Ensure arrays exist
-    user.favouriteMovies = user.favouriteMovies || [];
+user.favouriteMovies = user.favouriteMovies || [];
     user.watchlist = user.watchlist || [];
     
     res.status(200).json(user);

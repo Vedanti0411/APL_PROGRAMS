@@ -8,7 +8,10 @@ const movieSchema = mongoose.Schema({
   description: { type: String, required: true },
   trailerLink: { type: String },
   movieLength: { type: String, required: true },
-});
+  views: { type: Number, default: 0 },
+  averageRating: { type: Number, default: 0 },
+  totalReviews: { type: Number, default: 0 }
+}, { timestamps: true });
 
 const Movie = mongoose.model("Movie", movieSchema);
 export default Movie;

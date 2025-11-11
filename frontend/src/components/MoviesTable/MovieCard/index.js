@@ -33,6 +33,7 @@ export default function ({ movie }) {
           movieLength={movieLength}
           genre={genre}
           title={title}
+          movie={movie}
         />
 
         <FlippingCardBack description={description} id={_id} />

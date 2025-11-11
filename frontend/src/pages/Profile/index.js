@@ -18,9 +18,15 @@ const Profile = ({ user }) => {
     }
   }, [user]);
 
-  const fetchProfile = async () => {
+const fetchProfile = async () => {
     try {
-      const response = await axios.get(`/api/users/${user.id}`);
+      const token = user.accessToken;
+      const config = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+      const response = await axios.get(`/api/users/${user.id}`, config);
       setProfile(response.data);
       setFormData({
         firstName: response.data.firstName || "",
@@ -32,14 +38,21 @@ const Profile = ({ user }) => {
     }
   };
 
-  const handleUpdate = async (e) => {
+const handleUpdate = async (e) => {
     e.preventDefault();
     try {
-      await axios.patch(`/api/users/${user.id}`, formData);
+      const token = user.accessToken;
+      const config = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+      await axios.patch(`/api/users/${user.id}`, formData, config);
       alert("Profile updated successfully!");
       fetchProfile();
     } catch (error) {
       console.error("Error updating profile:", error);
+      alert("Error updating profile: " + (error.response?.data?.err || error.message));
     }
   };
 
